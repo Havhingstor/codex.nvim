@@ -2,9 +2,9 @@ local M = {}
 
 local window = require("codex.window")
 
-local composer_cursor_pattern = "\27%[[0-9; ]+ q.-\27%[%?25h"
--- Codex may restore cells and move the cursor between setting its style and
--- showing it. Keep overlap for those sequences split across stdout chunks.
+local composer_cursor_pattern = "\27%[%?25h"
+-- Keep overlap in case Codex splits the cursor visibility sequence across
+-- stdout chunks.
 local output_tail_length = 512
 local composer_wait_warning_ms = 5000
 
